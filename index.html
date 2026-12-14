@@ -2,300 +2,232 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2a0a14">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kompass">
 <title>Kompass zum Shop</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{--bg:#2a0a14;--bg2:#3d1020;--ink:#ffeef2;--mute:#d9a9b7;--acc:#c8ff3d;--line:#5a1c30}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
-main{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:34px;line-height:1.05;font-weight:800;margin:8px 0 4px}
-p{margin:0 0 12px}
-.mute{color:var(--mute);font-size:14px}
-button,select{font:inherit;color:inherit;border-radius:12px;min-height:44px}
-button{background:var(--acc);color:#1a0610;border:0;font-weight:800;padding:10px 18px;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-select{background:var(--bg2);border:1px solid var(--line);padding:8px 12px;font-size:16px}
-label.chk{display:flex;gap:8px;align-items:center;font-size:15px}
-label.chk input{width:22px;height:22px;accent-color:var(--acc)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#start{width:100%;font-size:19px;padding:16px;margin:12px 0}
-/* Kompass */
-#dial{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:12px auto 8px}
-#dial svg{width:100%;height:100%;display:block}
-#rose{transition:transform .15s linear}
-#arrow{transition:transform .15s linear}
-#target{text-align:center;margin-bottom:6px}
-#tname{font-size:24px;font-weight:800;line-height:1.15}
-#tdist{font-size:44px;font-weight:800;color:var(--acc);line-height:1.1}
-#tinfo{color:var(--mute);font-size:14px}
-#acts{justify-content:center;margin:8px 0 4px}
-#acts a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
-#status{min-height:22px;text-align:center;color:var(--mute);font-size:14px;margin:4px 0}
-/* Liste */
-#list{list-style:none;margin:8px 0 0;padding:0}
-#list li{display:flex;align-items:center;gap:12px;padding:12px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px}
-#list li.on{background:var(--bg2)}
-#list .n{flex:1}
-#list b{display:block;font-weight:600;line-height:1.25}
-#list small{color:var(--mute);font-size:13px}
-#list .d{font-weight:800;text-align:right;white-space:nowrap}
-#list .mini{width:30px;height:30px;flex:none}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:4px;color:var(--mute)}
-#app{display:none}
-footer{margin:20px 0 8px;font-size:13px;color:var(--mute)}
-footer a{color:var(--mute)}
-@media(prefers-reduced-motion:reduce){#rose,#arrow{transition:none}}
+:root{--acc:#34c759}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#000;color:#fff}
+body{font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
+#dialWrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-top:4vh}
+#dial{width:min(96vw,58vh,460px);aspect-ratio:1;display:block;overflow:visible}
+#info{text-align:center;padding:0 16px 5vh}
+#deg{font-size:min(19vw,84px);font-weight:200;letter-spacing:-1px;line-height:1.05;font-variant-numeric:tabular-nums}
+#coord{font-size:19px;font-weight:500;margin-top:10px;font-variant-numeric:tabular-nums}
+#shop{font-size:19px;font-weight:500;margin-top:6px;min-height:1.35em}
+#sub{font-size:19px;font-weight:500;margin-top:6px;min-height:1.35em}
+#sub a{color:var(--acc);text-decoration:none}
+#sub .d{color:var(--acc);font-variant-numeric:tabular-nums}
+#msg{font-size:14px;color:#8e8e93;margin-top:8px;min-height:1.2em}
+#start{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;text-align:center;z-index:2}
+#start h1{font-size:30px;font-weight:600;margin:0}
+#start p{color:#8e8e93;margin:0;max-width:340px;font-size:16px}
+#go{font:inherit;font-weight:600;background:#fff;color:#000;border:0;border-radius:14px;padding:15px 34px;min-height:50px;cursor:pointer}
+#go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 </style>
 </head>
 <body>
-<main>
-  <section id="intro">
-    <h1>Kompass zum nächsten Spirituosen-Shop</h1>
-    <p>Die App sucht mit deinem Standort Spirituosen-, Wein- und Getränkehändler in der Nähe. Der Pfeil zeigt dir die Richtung, du musst nur noch gehen.</p>
-    <button id="start">Standort und Kompass starten</button>
-    <p class="mute">Dein Handy fragt gleich nach Standort und (auf dem iPhone) Bewegung und Ausrichtung. Beides wird nur hier im Browser verwendet. Die Shop-Daten kommen von OpenStreetMap.</p>
-  </section>
+<div id="start">
+  <h1>Kompass zum Shop</h1>
+  <p>Zeigt dir den Weg zum nächsten Supermarkt, Getränke- oder Spirituosenhändler. Funktioniert auch ohne Internet.</p>
+  <button id="go">Starten</button>
+  <p id="startMsg" style="font-size:13px">Erlaube danach Standort und Bewegung und Ausrichtung.</p>
+</div>
 
-  <section id="app">
-    <div id="dial">
-      <svg viewBox="-100 -100 200 200" aria-hidden="true">
-        <g id="rose">
-          <circle r="96" fill="#3d1020" stroke="#5a1c30" stroke-width="2"/>
-          <g id="ticks"></g>
-          <text y="-72" text-anchor="middle" font-size="16" font-weight="800" fill="#c8ff3d">N</text>
-          <text x="74" y="6" text-anchor="middle" font-size="13" fill="#d9a9b7">O</text>
-          <text y="82" text-anchor="middle" font-size="13" fill="#d9a9b7">S</text>
-          <text x="-74" y="6" text-anchor="middle" font-size="13" fill="#d9a9b7">W</text>
-        </g>
-        <g id="arrow">
-          <path d="M0,-62 L22,18 L0,6 L-22,18 Z" fill="#c8ff3d"/>
-          <path d="M0,6 L22,18 L0,-62 Z" fill="#000" opacity=".15"/>
-        </g>
-        <circle r="5" fill="#ffeef2"/>
-      </svg>
-    </div>
-    <div id="target">
-      <div id="tdist">–</div>
-      <div id="tname">Suche Shops…</div>
-      <div id="tinfo"></div>
-    </div>
-    <div class="row" id="acts"></div>
-    <div id="status"></div>
+<div id="dialWrap">
+  <svg id="dial" viewBox="-200 -200 400 400" aria-hidden="true">
+    <g id="rose"></g>
+    <line x1="0" y1="-178" x2="0" y2="-122" stroke="#fff" stroke-width="5" stroke-linecap="butt"/>
+    <line x1="-75" y1="0" x2="75" y2="0" stroke="#fff" stroke-width=".8" opacity=".7"/>
+    <line x1="0" y1="-75" x2="0" y2="75" stroke="#fff" stroke-width=".8" opacity=".7"/>
+  </svg>
+</div>
 
-    <div class="row" style="justify-content:space-between;margin-top:14px">
-      <label class="mute" for="radius">Umkreis</label>
-      <select id="radius">
-        <option value="1000">1 km</option>
-        <option value="2000" selected>2 km</option>
-        <option value="5000">5 km</option>
-        <option value="10000">10 km</option>
-      </select>
-      <label class="chk"><input type="checkbox" id="super"> Supermärkte auch</label>
-      <button class="ghost" id="reload">Neu suchen</button>
-    </div>
-    <ul id="list"></ul>
-  </section>
-
-  <footer>Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>. Öffnungszeiten ohne Gewähr.</footer>
-</main>
+<div id="info">
+  <div id="deg">–</div>
+  <div id="coord">Suche Standort…</div>
+  <div id="shop"></div>
+  <div id="sub"></div>
+  <div id="msg"></div>
+</div>
 
 <script>
 {
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-const KIND = {alcohol:'Spirituosen',wine:'Wein',beverages:'Getränke',supermarket:'Supermarkt',convenience:'Greißler',kiosk:'Kiosk'};
+const NS = 'http://www.w3.org/2000/svg';
+const KIND = {alcohol:'Spirituosen',wine:'Wein',beverages:'Getränke',supermarket:'Supermarkt',convenience:'Nahversorger'};
+const ENDPOINTS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+const CARD = ['N','NO','O','SO','S','SW','W','NW'];
 
-let pos = null, lastFetchPos = null, shops = [], sel = null, heading = null, compassOk = false, fetching = false;
+let pos = null, heading = null, smooth = null, compassOk = false;
+let shops = null, nearest = null, live = null, liveFor = null;
 
-// Kompass-Ticks
-$('#ticks').innerHTML = Array.from({length:36}, (_, i) => {
-  const a = i * 10 * Math.PI / 180, r1 = i % 9 === 0 ? 80 : 88;
-  return `<line x1="${Math.sin(a)*r1}" y1="${-Math.cos(a)*r1}" x2="${Math.sin(a)*94}" y2="${-Math.cos(a)*94}" stroke="#d9a9b7" stroke-width="${i%9===0?2:1}"/>`;
-}).join('');
+// ---------- Ziffernblatt (dreht sich mit dem Handy) ----------
+{
+  let h = '';
+  for (let i = 0; i < 360; i += 2) {
+    const a = i * Math.PI / 180, major = i % 30 === 0, mid = i % 10 === 0;
+    const r1 = 122, r2 = major || mid ? 152 : 146;
+    h += `<line x1="${(Math.sin(a)*r1).toFixed(2)}" y1="${(-Math.cos(a)*r1).toFixed(2)}" x2="${(Math.sin(a)*r2).toFixed(2)}" y2="${(-Math.cos(a)*r2).toFixed(2)}" stroke="#fff" stroke-width="${major ? 3.2 : mid ? 1.8 : 1}" opacity="${major || mid ? 1 : .85}"/>`;
+  }
+  for (let i = 0; i < 360; i += 30) {
+    const a = i * Math.PI / 180;
+    h += `<text class="num" data-a="${i}" x="${(Math.sin(a)*184).toFixed(1)}" y="${(-Math.cos(a)*184).toFixed(1)}" fill="#fff" font-size="17" text-anchor="middle" dominant-baseline="central">${i}</text>`;
+  }
+  ['N','O','S','W'].forEach((l, k) => {
+    const a = k * Math.PI / 2;
+    h += `<text class="num" data-a="${k*90}" x="${(Math.sin(a)*98).toFixed(1)}" y="${(-Math.cos(a)*98).toFixed(1)}" fill="#fff" font-size="34" text-anchor="middle" dominant-baseline="central">${l}</text>`;
+  });
+  // roter Nordpfeil außen
+  h += `<path d="M-7,157 L7,157 L0,169 Z" transform="rotate(180)" fill="#ff3b30"/>`;
+  // Shop-Markierung (wird gedreht)
+  h += `<g id="target" style="display:none"><line x1="0" y1="0" x2="0" y2="-112" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><path d="M0,-124 L-11,-104 L11,-104 Z" fill="var(--acc)"/><circle r="7" fill="var(--acc)"/></g>`;
+  $('#rose').innerHTML = h;
+}
 
-// Geometrie
+// ---------- Mathe ----------
 const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
 function dist(a, b){
-  const R = 6371000, dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
   const h = Math.sin(dLat/2)**2 + Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+  return 12742000 * Math.asin(Math.sqrt(h));
 }
 function bearing(a, b){
   const y = Math.sin(rad(b.lon - a.lon)) * Math.cos(rad(b.lat));
   const x = Math.cos(rad(a.lat))*Math.sin(rad(b.lat)) - Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon - a.lon));
   return (deg(Math.atan2(y, x)) + 360) % 360;
 }
-const fmtDist = m => m < 1000 ? `${Math.round(m/10)*10} m` : `${(m/1000).toFixed(m < 10000 ? 1 : 0).replace('.', ',')} km`;
-const dirName = b => ['N','NO','O','SO','S','SW','W','NW'][Math.round(b/45) % 8];
+const fmtDist = m => m < 1000 ? `${Math.round(m/5)*5} m` : `${(m/1000).toFixed(m < 10000 ? 1 : 0).replace('.', ',')} km`;
+function dms(v, p, n){
+  const s = v >= 0 ? p : n; v = Math.abs(v);
+  const d = Math.floor(v), m = Math.floor((v - d) * 60), sec = Math.round(((v - d) * 60 - m) * 60);
+  return `${d}°${String(m).padStart(2,'0')}′${String(sec).padStart(2,'0')}″ ${s}`;
+}
 
-// Start (Klick nötig für iOS-Berechtigung)
-$('#start').addEventListener('click', async () => {
+// ---------- Start ----------
+$('#go').addEventListener('click', async () => {
   try {
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      const r = await DeviceOrientationEvent.requestPermission();
-      if (r !== 'granted') status('Kompass nicht erlaubt. Pfeil zeigt dann nach Norden-oben.');
-    }
-  } catch (e) { /* ignorieren */ }
-  startCompass();
-  startGps();
-  $('#intro').style.display = 'none';
-  $('#app').style.display = 'block';
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function')
+      await DeviceOrientationEvent.requestPermission();
+  } catch (e) {}
+  $('#start').style.display = 'none';
+  startCompass(); startGps();
 });
+loadShops();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-function status(t){ $('#status').textContent = t || ''; }
-
-// Kompass
-let smooth = null;
+// ---------- Kompass ----------
 function setHeading(h){
   if (h == null || isNaN(h)) return;
   const so = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
   h = (h + so + 360) % 360;
   if (smooth == null) smooth = h;
-  else { let d = ((h - smooth + 540) % 360) - 180; smooth = (smooth + d * 0.25 + 360) % 360; }
+  else smooth = (smooth + (((h - smooth + 540) % 360) - 180) * 0.3 + 360) % 360;
   heading = smooth; compassOk = true; draw();
 }
 function startCompass(){
-  const onAbs = e => { if (e.absolute !== false && e.alpha != null) setHeading(360 - e.alpha); };
-  const onIos = e => {
-    if (e.webkitCompassHeading != null) setHeading(e.webkitCompassHeading);
-    else if (e.absolute && e.alpha != null) setHeading(360 - e.alpha);
-  };
-  if ('ondeviceorientationabsolute' in window) window.addEventListener('deviceorientationabsolute', onAbs);
-  else window.addEventListener('deviceorientation', onIos);
-  setTimeout(() => { if (!compassOk) status('Kein Kompass erkannt (z. B. am Computer). Karte ist nach Norden ausgerichtet.'); }, 3000);
+  if ('ondeviceorientationabsolute' in window)
+    window.addEventListener('deviceorientationabsolute', e => { if (e.alpha != null) setHeading(360 - e.alpha); });
+  else
+    window.addEventListener('deviceorientation', e => {
+      if (e.webkitCompassHeading != null) setHeading(e.webkitCompassHeading);
+      else if (e.absolute && e.alpha != null) setHeading(360 - e.alpha);
+    });
+  setTimeout(() => { if (!compassOk) msg('Kein Kompass erkannt. Norden ist oben.'); }, 3000);
+  draw();
 }
 
-// GPS
+// ---------- GPS ----------
 function startGps(){
-  if (!('geolocation' in navigator)) { status('Dieser Browser kann keinen Standort liefern.'); return; }
-  status('Suche deinen Standort…');
+  if (!('geolocation' in navigator)) { msg('Kein Standort verfügbar.'); return; }
   navigator.geolocation.watchPosition(p => {
-    pos = {lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy};
-    if (!lastFetchPos || dist(pos, lastFetchPos) > 400) fetchShops();
-    updateList(); draw();
-  }, err => {
-    status(err.code === 1 ? 'Standort nicht erlaubt. Bitte in den Browser-Einstellungen freigeben.' : 'Standort gerade nicht verfügbar. Versuche es draußen erneut.');
-  }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 20000});
+    pos = {lat: p.coords.latitude, lon: p.coords.longitude};
+    findNearest(); draw();
+  }, err => msg(err.code === 1 ? 'Standort nicht erlaubt. Bitte in den Einstellungen freigeben.' : 'Standort nicht verfügbar.'),
+  {enableHighAccuracy: true, maximumAge: 3000, timeout: 30000});
 }
 
-// Overpass
-async function fetchShops(){
-  if (!pos || fetching) return;
-  fetching = true; lastFetchPos = {...pos};
-  const r = +$('#radius').value;
-  const types = 'alcohol|wine|beverages' + ($('#super').checked ? '|supermarket|convenience' : '');
-  const q = `[out:json][timeout:25];(nwr["shop"~"^(${types})$"](around:${r},${pos.lat},${pos.lon}););out center tags;`;
-  status('Lade Shops in der Nähe…');
-  let data = null;
-  for (const ep of ENDPOINTS) {
-    try {
-      const res = await fetch(ep, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}});
-      if (res.ok) { data = await res.json(); break; }
-    } catch (e) { /* nächsten Server probieren */ }
-  }
-  fetching = false;
-  if (!data) { status('Shop-Daten konnten nicht geladen werden. Tippe auf „Neu suchen“.'); return; }
-  shops = data.elements.map(e => {
-    const t = e.tags || {};
-    const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
-    if (lat == null) return null;
-    const addr = [t['addr:street'] && (t['addr:street'] + (t['addr:housenumber'] ? ' ' + t['addr:housenumber'] : '')), t['addr:city']].filter(Boolean).join(', ');
-    return {id: e.type + e.id, lat, lon, name: t.name || t.brand || KIND[t.shop] || 'Shop', kind: KIND[t.shop] || t.shop, addr, hours: t.opening_hours || '', open: openNow(t.opening_hours)};
-  }).filter(Boolean);
-  status(shops.length ? '' : `Keine Shops im Umkreis von ${fmtDist(r)}. Größeren Umkreis wählen.`);
-  if (sel && !shops.find(s => s.id === sel)) sel = null;
-  updateList(); draw();
-}
-
-// Einfache Auswertung von opening_hours (häufige Formate). null = unbekannt.
-function openNow(oh){
-  if (!oh) return null;
-  if (/24\/7/.test(oh)) return true;
+// ---------- Shop-Daten (offline, aus shops.json) ----------
+async function loadShops(){
   try {
-    const days = ['Su','Mo','Tu','We','Th','Fr','Sa'], now = new Date(), d = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
-    let known = false, open = false;
-    for (const part of oh.split(';')) {
-      const m = part.trim().match(/^([A-Za-z,\- ]+)\s+(.+)$/);
-      if (!m || /PH|SH/.test(m[1]) && !/[A-Z][a-z]-/.test(m[1])) continue;
-      let hit = false;
-      for (const seg of m[1].split(',')) {
-        const [a, b] = seg.trim().split('-').map(x => days.indexOf(x.trim()));
-        if (a < 0) continue;
-        known = true;
-        if (b >= 0 ? (a <= b ? d >= a && d <= b : d >= a || d <= b) : d === a) hit = true;
-      }
-      if (!hit) continue;
-      if (/off|closed/i.test(m[2])) { open = false; continue; }
-      open = m[2].split(',').some(r => {
-        const t = r.trim().match(/(\d\d):(\d\d)-(\d\d):(\d\d)/);
-        if (!t) return false;
-        const s = +t[1]*60 + +t[2], e = +t[3]*60 + +t[4];
-        return e > s ? mins >= s && mins < e : mins >= s || mins < e;
-      });
-    }
-    return known ? open : null;
-  } catch (e) { return null; }
+    const r = await fetch('shops.json');
+    const j = await r.json();
+    shops = j.s.map(a => ({lat: a[0], lon: a[1], name: a[2], kind: KIND[a[3]] || a[3]}));
+    findNearest(); draw();
+  } catch (e) { shops = []; }
 }
 
-function current(){ return shops.find(s => s.id === sel) || shops[0]; }
-
-function updateList(){
+function findNearest(){
   if (!pos) return;
-  for (const s of shops) { s.d = dist(pos, s); s.b = bearing(pos, s); }
-  shops.sort((a, b) => a.d - b.d);
-  const cur = current();
-  $('#list').innerHTML = shops.slice(0, 40).map(s => `
-    <li data-id="${esc(s.id)}" class="${cur && s.id === cur.id ? 'on' : ''}" tabindex="0">
-      <svg class="mini" viewBox="-10 -10 20 20" data-b="${s.b}"><path d="M0,-8 L5,5 L0,2 L-5,5 Z" fill="#c8ff3d"/></svg>
-      <div class="n"><b>${esc(s.name)}</b>
-        <small><span class="tag">${esc(s.kind)}</span>${s.open === true ? '<span class="tag" style="color:#c8ff3d">offen</span>' : s.open === false ? '<span class="tag">zu</span>' : ''}${esc(s.addr)}</small></div>
-      <div class="d">${fmtDist(s.d)}</div>
-    </li>`).join('');
+  let best = null, bd = Infinity;
+  for (const s of (shops || [])) {
+    const d = dist(pos, s);
+    if (d < bd) { bd = d; best = s; }
+  }
+  // Außerhalb der Offline-Daten (oder weit weg): online nachsehen
+  if ((!best || bd > 30000) && navigator.onLine) fetchLive();
+  if (live && liveFor && dist(pos, liveFor) < 5000) {
+    for (const s of live) { const d = dist(pos, s); if (d < bd) { bd = d; best = s; } }
+  }
+  nearest = best ? {...best, d: bd, b: bearing(pos, best)} : null;
 }
 
+let liveBusy = false;
+async function fetchLive(){
+  if (liveBusy || (liveFor && dist(pos, liveFor) < 2000)) return;
+  liveBusy = true; const at = {...pos};
+  for (const r of [5000, 25000]) {
+    const q = `[out:json][timeout:25];nwr["shop"~"^(alcohol|wine|beverages|supermarket|convenience)$"](around:${r},${at.lat},${at.lon});out center tags;`;
+    for (const ep of ENDPOINTS) {
+      try {
+        const res = await fetch(ep, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+        if (!res.ok) continue;
+        const j = await res.json();
+        live = j.elements.map(e => ({lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon, name: e.tags?.name || e.tags?.brand || KIND[e.tags?.shop] || 'Shop', kind: KIND[e.tags?.shop] || e.tags?.shop})).filter(s => s.lat != null);
+        liveFor = at;
+        break;
+      } catch (e) {}
+    }
+    if (live && live.length) break;
+  }
+  liveBusy = false; findNearest(); draw();
+}
+
+// ---------- Anzeige ----------
+function msg(t){ $('#msg').textContent = t || ''; }
 function draw(){
   const h = compassOk ? heading : 0;
   $('#rose').setAttribute('transform', `rotate(${-h})`);
-  const cur = current();
-  if (!pos || !cur) {
-    $('#arrow').setAttribute('transform', 'rotate(0)');
-    if (!pos) { $('#tname').textContent = 'Warte auf GPS…'; $('#tdist').textContent = '–'; }
-    else if (!fetching) { $('#tname').textContent = 'Kein Shop gefunden'; $('#tdist').textContent = '–'; }
-    $('#acts').innerHTML = ''; $('#tinfo').textContent = '';
-    return;
+  // Zahlen und Buchstaben aufrecht halten
+  for (const t of document.querySelectorAll('#rose .num'))
+    t.setAttribute('transform', `rotate(${h} ${t.getAttribute('x')} ${t.getAttribute('y')})`);
+  $('#deg').textContent = compassOk ? `${Math.round(h) % 360}° ${CARD[Math.round(h / 45) % 8]}` : '–';
+  if (pos) $('#coord').textContent = `${dms(pos.lat,'N','S')}  ${dms(pos.lon,'O','W')}`;
+  const tg = $('#target');
+  if (nearest) {
+    tg.style.display = '';
+    tg.setAttribute('transform', `rotate(${nearest.b})`);
+    $('#shop').textContent = nearest.name + (nearest.kind && nearest.kind !== nearest.name ? ` · ${nearest.kind}` : '');
+    const off = Math.round(((nearest.b - h + 540) % 360) - 180);
+    const hint = !compassOk ? '' : Math.abs(off) <= 10 ? ' · geradeaus' : off > 0 ? ` · ${off}° rechts` : ` · ${-off}° links`;
+    const url = `https://maps.apple.com/?daddr=${nearest.lat},${nearest.lon}&dirflg=w`;
+    $('#sub').innerHTML = `<span class="d">${fmtDist(nearest.d)}</span>${hint} · <a href="${url}" target="_blank" rel="noopener">Route</a>`;
+  } else {
+    tg.style.display = 'none';
+    $('#shop').textContent = pos ? (shops === null || liveBusy ? 'Suche Shops…' : 'Kein Shop gefunden') : '';
+    $('#sub').textContent = '';
   }
-  $('#arrow').setAttribute('transform', `rotate(${cur.b - h})`);
-  $('#tdist').textContent = fmtDist(cur.d);
-  $('#tname').textContent = cur.name;
-  $('#tinfo').textContent = [cur.kind, `Richtung ${dirName(cur.b)}`, cur.hours && `Öffnungszeiten: ${cur.hours}`].filter(Boolean).join(' · ');
-  const gm = `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${cur.lat},${cur.lon}`;
-  const am = `https://maps.apple.com/?daddr=${cur.lat},${cur.lon}&dirflg=w`;
-  if ($('#acts').dataset.id !== cur.id) {
-    $('#acts').dataset.id = cur.id;
-    $('#acts').innerHTML = `<a href="${gm}" target="_blank" rel="noopener">Google Maps</a><a href="${am}" target="_blank" rel="noopener">Apple Karten</a>`;
-  }
-  for (const m of document.querySelectorAll('#list .mini')) m.style.transform = `rotate(${+m.dataset.b - h}deg)`;
 }
-
-function pick(id){ sel = id; updateList(); draw(); window.scrollTo({top: 0, behavior: 'smooth'}); }
-$('#list').addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(li.dataset.id); });
-$('#list').addEventListener('keydown', e => { const li = e.target.closest('li'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(li.dataset.id); } });
-$('#reload').addEventListener('click', () => { lastFetchPos = null; fetchShops(); });
-$('#radius').addEventListener('change', () => fetchShops());
-$('#super').addEventListener('change', () => fetchShops());
 }
 </script>
 </body>
