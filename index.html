@@ -158,13 +158,48 @@ function startGps(){
 }
 
 // ---------- Shop-Daten (offline, aus shops.json) ----------
-async function loadShops(){
+// Beim ersten Start mit Internet lädt die App alle Shops in Österreich
+// und speichert sie am Handy. Danach geht alles offline; einmal pro Woche
+// wird (wenn Internet da ist) im Hintergrund aktualisiert.
+const DATA_CACHE = 'kompass-data', DATA_KEY = 'shops-at.json';
+const AT_QUERY = '[out:json][timeout:180];area["ISO3166-1"="AT"][admin_level=2]->.at;nwr["shop"~"^(alcohol|wine|beverages|supermarket|convenience)$"](area.at);out center tags;';
+const toShop = a => ({lat: a[0], lon: a[1], name: a[2] || KIND[a[3]] || 'Shop', kind: KIND[a[3]] || a[3]});
+async function readSaved(){
   try {
-    const r = await fetch('shops.json');
-    const j = await r.json();
-    shops = j.s.map(a => ({lat: a[0], lon: a[1], name: a[2], kind: KIND[a[3]] || a[3]}));
-    findNearest(); draw();
-  } catch (e) { shops = []; }
+    const c = await caches.open(DATA_CACHE), r = await c.match(DATA_KEY);
+    if (r) return await r.json();
+  } catch (e) {}
+  try { const r = await fetch('shops.json'); const j = await r.json(); if (j.s && j.s.length) return j; } catch (e) {}
+  return null;
+}
+async function loadShops(){
+  const saved = await readSaved();
+  if (saved) { shops = saved.s.map(toShop); findNearest(); draw(); }
+  else shops = [];
+  const age = saved && saved.t ? Date.now() - saved.t : Infinity;
+  if (age > 7 * 864e5 && navigator.onLine) downloadAustria(!saved);
+}
+async function downloadAustria(first){
+  if (first) msg('Lade alle Shops in Österreich für die Offline-Nutzung…');
+  for (const ep of ENDPOINTS) {
+    try {
+      const res = await fetch(ep, {method:'POST', body:'data=' + encodeURIComponent(AT_QUERY), headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+      if (!res.ok) continue;
+      const j = await res.json();
+      const s = j.elements.map(e => {
+        const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
+        return lat == null ? null : [+lat.toFixed(5), +lon.toFixed(5), t.name || t.brand || '', t.shop || ''];
+      }).filter(Boolean);
+      if (s.length < 1000) continue;
+      const data = {t: Date.now(), s};
+      try { const c = await caches.open(DATA_CACHE); await c.put(DATA_KEY, new Response(JSON.stringify(data), {headers:{'Content-Type':'application/json'}})); } catch (e) {}
+      shops = s.map(toShop); findNearest(); draw();
+      msg(`${s.length.toLocaleString('de-AT')} Shops gespeichert. Die App funktioniert jetzt auch ohne Internet.`);
+      setTimeout(() => msg(''), 6000);
+      return;
+    } catch (e) {}
+  }
+  if (first) msg('Offline-Daten konnten noch nicht geladen werden. Beim nächsten Start mit Internet erneut.');
 }
 
 function findNearest(){
